@@ -1,125 +1,73 @@
-# 🐆 Teresa - Your AI Assistant
+# 🐆 Teresa Voice Assistant
 
-تطبيق مساعد ذكي متكامل للتحكم بالهاتف عن بعد وبالصوت.
+A beautiful Flutter voice assistant app with AI-powered responses.
 
-## 📱 الميزات
+## 📱 Building the APK
 
-### من الهاتف
-- **Voice Assistant**: "Hey Teresa" للتفعيل بالصوت
-- **Speech Recognition**: تحويل الصوت لنص
-- **Text-to-Speech**: Teresa تتكلم معك
-- **تصميم عصري وجذاب** أفضل من Siri
+### Option 1: Codemagic (Recommended - Free)
 
-### عن بعد (عبر API)
-- إرسال واستقبال SMS
-- قراءة الإشعارات
-- مشاركة الموقع GPS
-- الكاميرا (صور من الأمام/الخلف)
-- قائمة التطبيقات
-- أوامر Shell
+1. Go to [Codemagic](https://codemagic.io)
+2. Click "Start for free"
+3. Sign in with GitHub
+4. Click "Add application"
+5. Select this repository: `mrrobot0o/teresa-app`
+6. Choose Flutter workflow
+7. Click "Start new build"
+8. Wait ~10 minutes
+9. Download your APK! 🎉
 
----
+### Option 2: Build Locally
 
-## 🚀 كيف تبني الـ APK
-
-### الطريقة 1: GitHub Actions (الأسهل)
-
-1. أنشئ repository جديد على GitHub
-2. ارفع هذا المشروع:
 ```bash
-cd teresa-app
-git init
-git add .
-git commit -m "Initial commit"
-git branch -M main
-git remote add origin https://github.com/YOUR_USERNAME/teresa-app.git
-git push -u origin main
-```
-3. روح لـ **Actions** في الـ repository
-4. اضغط **Build Teresa APK**
-5. انتظر البناء (3-5 دقائق)
-6. حمّل الـ APK من **Artifacts**
+# Install Flutter: https://docs.flutter.dev/get-started/install
 
-### الطريقة 2: محلياً على جهازك
-
-1. ثبّت Flutter: https://flutter.dev
-2. افتح Terminal:
-```bash
+# Clone the repo
+git clone https://github.com/mrrobot0o/teresa-app.git
 cd teresa-app/android-app
+
+# Get dependencies
 flutter pub get
+
+# Build APK
 flutter build apk --release
+
+# APK location:
+# build/app/outputs/flutter-apk/app-release.apk
 ```
-3. الـ APK سيكون في: `build/app/outputs/flutter-apk/app-release.apk`
 
----
+## 🎨 Features
 
-## 🖥️ تشغيل الـ API Server
+- 🎤 Voice input with beautiful wave animation
+- 💬 Chat-style conversation UI
+- 🌙 Dark mode support
+- ⚡ Fast and responsive
+- 🔒 Privacy-focused
+
+## 📂 Project Structure
+
+```
+teresa-app/
+├── android-app/     # Flutter app
+│   ├── lib/
+│   │   ├── main.dart
+│   │   ├── screens/
+│   │   ├── widgets/
+│   │   ├── providers/
+│   │   └── services/
+│   └── pubspec.yaml
+└── api-server/      # Node.js backend
+    └── src/
+        └── index.js
+```
+
+## 🚀 API Server
 
 ```bash
-cd teresa-app/api-server
+cd api-server
 npm install
 npm start
 ```
 
-الخادم سيعمل على: `http://localhost:3000`
+## 📄 License
 
----
-
-## 📡 API Endpoints
-
-| Endpoint | Description |
-|----------|-------------|
-| `GET /api/devices` | قائمة الأجهزة المتصلة |
-| `POST /api/command` | إرسال أمر للهاتف |
-| `GET /api/sms/:deviceId` | قراءة SMS |
-| `POST /api/sms/send` | إرسال SMS |
-| `GET /api/location/:deviceId` | الحصول على الموقع |
-| `POST /api/camera/capture` | التقاط صورة |
-| `GET /api/apps/:deviceId` | قائمة التطبيقات |
-| `GET /api/notifications/:deviceId` | قراءة الإشعارات |
-
----
-
-## 🔒 الأمان
-
-- غيّر `JWT_SECRET` و `API_KEY` في `.env`
-- استخدم HTTPS في الإنتاج
-- قيّد صلاحيات Android حسب الحاجة
-
----
-
-## 📂 هيكل المشروع
-
-```
-teresa-app/
-├── android-app/           # تطبيق Flutter
-│   ├── lib/
-│   │   ├── main.dart
-│   │   ├── screens/       # الشاشات
-│   │   ├── widgets/       # العناصر
-│   │   ├── providers/     # State management
-│   │   └── services/      # API services
-│   ├── assets/            # الصور والأصوات
-│   └── pubspec.yaml       # Dependencies
-│
-├── api-server/            # خادم Node.js
-│   └── src/
-│       └── index.js
-│
-└── .github/
-    └── workflows/
-        └── build.yml      # GitHub Actions
-```
-
----
-
-## 🎨 التصميم
-
-- ألوان بنفسجية متدرجة
-- تأثيرات متحركة
-- Wave visualizer للصوت
-- UI عصري وبسيط
-
----
-
-Made with ❤️ by Teresa 🐆
+MIT
